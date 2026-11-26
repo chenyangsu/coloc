@@ -130,7 +130,8 @@ sensitivity <- function(obj,rule="",
   pass.init <- check(pp)
   message("Results ",if(check(pp)) { "pass" } else { "fail" }, " decision rule ",rule.init)
 
-  testp12 <- 10^seq(log10(p1*p2),log10(min(p1,p1)),length.out=npoints)
+  testp12 <- 10^seq(log10(p1*p2),log10(min(p1,p2)),length.out=npoints)
+  testp12 <- pmin(pmax(testp12, p1 * p2), min(p1, p2))
   testH <- prior.snp2hyp(pp["nsnps"],p12=testp12,p1=p1,p2=p2)
   testpp <- as.data.frame(prior.adjust(summ=pp,newp12=testp12,p1=p1,p2=p2,p12=p12))
   colnames(testpp) <- gsub("(H.)","PP.\\1.abf",colnames(testpp),perl=TRUE)
